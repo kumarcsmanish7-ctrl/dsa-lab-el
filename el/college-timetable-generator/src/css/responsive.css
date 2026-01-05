@@ -1,0 +1,665 @@
+/**
+ * =====================================================================
+ * RESPONSIVE DESIGN - responsive.css
+ * =====================================================================
+ * Mobile-first responsive design for all screen sizes
+ */
+
+/* ==================== TABLET SCREENS (768px and below) ==================== */
+@media (max-width: 768px) {
+    /* Header */
+    .header {
+        padding: 30px 15px;
+    }
+
+    .header h1 {
+        font-size: 1.8em;
+        margin-bottom: 8px;
+    }
+
+    .header .subtitle {
+        font-size: 0.95em;
+    }
+
+    .header-controls {
+        gap: 8px;
+    }
+
+    /* Container */
+    .container {
+        padding: 15px;
+    }
+
+    /* Forms */
+    .form-container {
+        padding: 20px;
+    }
+
+    .form-group {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .form-group legend {
+        font-size: 1.05em;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .form-field input,
+    .form-field select {
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+
+    .form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 12px 15px;
+        font-size: 0.95em;
+    }
+
+    .btn-lg {
+        padding: 12px 15px;
+    }
+
+    /* Subject/Faculty/Classroom Entries */
+    .subject-entry,
+    .faculty-entry,
+    .classroom-entry {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+
+    .btn-remove {
+        width: 100%;
+    }
+
+    /* Tabs */
+    .tabs-nav {
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .tab-btn {
+        padding: 10px 12px;
+        font-size: 0.85em;
+        flex: 1;
+        min-width: 80px;
+    }
+
+    /* Messages */
+    .message {
+        padding: 12px 15px;
+        font-size: 0.95em;
+        margin-bottom: 8px;
+    }
+
+    /* Timetable */
+    .timetable-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .timetable-header h2 {
+        font-size: 1.4em;
+    }
+
+    .timetable-controls {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .timetable-controls .btn {
+        flex: 1;
+        min-width: 100px;
+        padding: 8px 10px;
+        font-size: 0.85em;
+    }
+
+    .timetable-output {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    /* Table responsive */
+    table {
+        font-size: 0.95em;
+    }
+
+    th {
+        padding: 12px 8px;
+        font-size: 0.9em;
+    }
+
+    td {
+        padding: 10px 8px;
+        font-size: 0.9em;
+    }
+
+    /* Assignments and Cards */
+    .assignment-card,
+    .status-card {
+        padding: 12px;
+    }
+
+    .assignment-card h4,
+    .status-card h4 {
+        font-size: 1.05em;
+    }
+
+    .assignment-card p,
+    .status-card p {
+        font-size: 0.9em;
+        margin: 4px 0;
+    }
+
+    /* Constraint Grid */
+    .constraint-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .constraint-item {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 20px 15px;
+    }
+
+    .footer p {
+        font-size: 0.9em;
+        margin: 6px 0;
+    }
+}
+
+/* ==================== SMALL SCREENS (600px and below) ==================== */
+@media (max-width: 600px) {
+    html, body {
+        font-size: 14px;
+    }
+
+    /* Header */
+    .header {
+        padding: 25px 12px;
+        margin-bottom: 20px;
+    }
+
+    .header h1 {
+        font-size: 1.5em;
+        margin-bottom: 6px;
+    }
+
+    .header .subtitle {
+        font-size: 0.9em;
+        margin-bottom: 12px;
+    }
+
+    .btn-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1em;
+    }
+
+    /* Container */
+    .container {
+        padding: 10px;
+    }
+
+    /* Forms */
+    .form-container {
+        padding: 15px;
+    }
+
+    .form-group {
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid var(--border-color);
+    }
+
+    .form-group legend {
+        font-size: 1em;
+        margin-bottom: 12px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .form-field label {
+        font-size: 0.9em;
+        margin-bottom: 6px;
+    }
+
+    .form-field input,
+    .form-field select {
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    .checkbox-group {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .checkbox {
+        font-size: 0.9em;
+        gap: 6px;
+    }
+
+    .checkbox input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Subject/Faculty/Classroom Entries */
+    .subject-entry,
+    .faculty-entry,
+    .classroom-entry {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    .subject-entry input,
+    .faculty-entry input,
+    .classroom-entry input {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .btn-remove {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 0.8em;
+    }
+
+    /* Buttons */
+    .btn {
+        padding: 10px 12px;
+        font-size: 0.9em;
+        min-width: auto;
+    }
+
+    .btn-lg {
+        padding: 10px 12px;
+        font-size: 0.9em;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 20px;
+        padding-top: 15px;
+    }
+
+    /* Tabs */
+    .tabs-nav {
+        flex-direction: column;
+        gap: 5px;
+        padding: 8px;
+        margin-bottom: 20px;
+    }
+
+    .tab-btn {
+        padding: 10px;
+        font-size: 0.85em;
+        width: 100%;
+        text-align: left;
+    }
+
+    /* Messages */
+    .message {
+        padding: 10px 12px;
+        font-size: 0.9em;
+        border-left-width: 3px;
+    }
+
+    .message button {
+        font-size: 1.3em;
+    }
+
+    /* Timetable Header */
+    .timetable-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+    .timetable-header h2 {
+        font-size: 1.2em;
+        width: 100%;
+    }
+
+    .timetable-controls {
+        width: 100%;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .timetable-controls .btn {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 0.85em;
+    }
+
+    /* Timetable Output */
+    .timetable-output {
+        padding: 12px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Tables - Stack on small screens */
+    table {
+        font-size: 0.85em;
+        margin-bottom: 15px;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tbody, tr {
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    tr {
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius);
+        padding: 10px;
+        background-color: var(--bg-color);
+    }
+
+    td {
+        display: block;
+        padding: 8px 0;
+        text-align: left;
+        border: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    td:before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: var(--primary-color);
+        display: inline-block;
+        width: 40%;
+        margin-right: 10px;
+    }
+
+    td:last-child {
+        border-bottom: none;
+    }
+
+    th {
+        padding: 10px 8px;
+        font-size: 0.85em;
+    }
+
+    /* Assignments */
+    .faculty-assignments,
+    .exam-status,
+    .constraints-status {
+        padding: 15px;
+        margin-top: 20px;
+    }
+
+    .faculty-assignments h3,
+    .exam-status h3,
+    .constraints-status h3 {
+        font-size: 1.1em;
+        margin-bottom: 12px;
+    }
+
+    .assignments-list {
+        gap: 12px;
+    }
+
+    .assignment-card,
+    .status-card {
+        padding: 12px;
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius);
+    }
+
+    .assignment-card h4,
+    .status-card h4 {
+        font-size: 1em;
+        margin-bottom: 6px;
+    }
+
+    .assignment-card p,
+    .status-card p {
+        font-size: 0.9em;
+        margin: 3px 0;
+    }
+
+    /* Constraint Grid */
+    .constraint-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .constraint-item {
+        padding: 12px;
+        border-width: 2px;
+    }
+
+    .constraint-icon {
+        font-size: 1.3em;
+    }
+
+    .constraint-text {
+        font-size: 0.95em;
+    }
+
+    /* Exam Input */
+    .exam-input-container {
+        padding: 15px;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 15px 12px;
+        margin-top: 30px;
+    }
+
+    .footer p {
+        font-size: 0.85em;
+        margin: 5px 0;
+    }
+
+    .footer-info {
+        font-size: 0.8em;
+    }
+
+    /* Placeholder text */
+    .placeholder {
+        padding: 30px 15px;
+        font-size: 0.95em;
+    }
+}
+
+/* ==================== EXTRA SMALL SCREENS (400px and below) ==================== */
+@media (max-width: 400px) {
+    html, body {
+        font-size: 13px;
+    }
+
+    .header h1 {
+        font-size: 1.3em;
+    }
+
+    .header .subtitle {
+        font-size: 0.85em;
+    }
+
+    .header-controls {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-icon {
+        width: 100%;
+    }
+
+    .tab-btn {
+        font-size: 0.8em;
+        padding: 8px;
+    }
+
+    .checkbox-group {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 0.8em;
+    }
+
+    .timetable-header h2 {
+        font-size: 1.1em;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        font-size: 0.85em;
+        padding: 8px;
+    }
+}
+
+/* ==================== UTILITY CLASSES FOR RESPONSIVE ==================== */
+
+/* Hide elements on small screens */
+@media (max-width: 768px) {
+    .hide-tablet {
+        display: none !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+/* Show elements only on small screens */
+@media (min-width: 769px) {
+    .show-mobile {
+        display: none !important;
+    }
+}
+
+/* Flexible images and media */
+img, video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Touch-friendly button sizes */
+@media (hover: none) and (pointer: coarse) {
+    button, a {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+/* High-resolution screens */
+@media (min-width: 1200px) {
+    .container {
+        padding: 30px;
+    }
+
+    .form-row {
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+
+    table {
+        font-size: 1em;
+    }
+
+    th {
+        padding: 18px;
+    }
+
+    td {
+        padding: 14px;
+    }
+}
+
+/* Print styles */
+@media print {
+    body {
+        background-color: white;
+        color: black;
+    }
+
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .btn,
+    .tabs-nav,
+    .form-container,
+    .timetable-controls,
+    .header-controls,
+    #messageContainer,
+    .hide-print {
+        display: none !important;
+    }
+
+    .header {
+        padding: 10px 0;
+        box-shadow: none;
+        page-break-after: avoid;
+    }
+
+    .header h1 {
+        font-size: 1.5em;
+    }
+
+    table {
+        page-break-inside: avoid;
+        border-collapse: collapse;
+        width: 100%;
+        margin: 20px 0;
+    }
+
+    th, td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #f0f0f0;
+        font-weight: bold;
+    }
+
+    .page-break {
+        page-break-before: always;
+    }
+}

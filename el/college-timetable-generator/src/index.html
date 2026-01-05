@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Timetable Generator - DSA Mini Project</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎓 College Timetable Generator</h1>
+            <p class="subtitle">Data Structures & Applications Mini Project</p>
+            <div class="header-controls">
+                <button id="darkModeToggle" class="btn-icon" title="Toggle Dark Mode">🌙</button>
+                <button id="resetAllBtn" class="btn btn-danger" title="Reset All Data">Reset All</button>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tabs-nav">
+            <button class="tab-btn active" data-tab="input-section">INPUT FORM</button>
+            <button class="tab-btn" data-tab="class-timetable-section">CLASS TIMETABLE</button>
+            <button class="tab-btn" data-tab="exam-timetable-section">EXAM TIMETABLE</button>
+        </nav>
+
+        <!-- ==================== INPUT SECTION ==================== -->
+        <section id="input-section" class="tab-content active">
+            <div class="form-container">
+                <!-- College & Department Info -->
+                <fieldset class="form-group">
+                    <legend>College & Department Information</legend>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="collegeName">College Name *</label>
+                            <input type="text" id="collegeName" placeholder="Enter college name" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="departmentName">Department Name *</label>
+                            <input type="text" id="departmentName" placeholder="e.g., Computer Science" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="semester">Semester *</label>
+                            <select id="semester" required>
+                                <option value="">Select Semester</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="academicYear">Academic Year *</label>
+                            <input type="text" id="academicYear" placeholder="e.g., 2023-2024" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="classSection">Class Section *</label>
+                            <input type="text" id="classSection" placeholder="e.g., A, B, C" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Schedule Configuration -->
+                <fieldset class="form-group">
+                    <legend>Schedule Configuration</legend>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label>Working Days *</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox">
+                                    <input type="checkbox" name="workingDays" value="Mon" checked> Mon
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" name="workingDays" value="Tue" checked> Tue
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" name="workingDays" value="Wed" checked> Wed
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" name="workingDays" value="Thu" checked> Thu
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" name="workingDays" value="Fri" checked> Fri
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" name="workingDays" value="Sat"> Sat
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="periodsPerDay">Periods Per Day *</label>
+                            <input type="number" id="periodsPerDay" min="4" max="8" value="6" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="periodDuration">Period Duration (minutes) *</label>
+                            <input type="number" id="periodDuration" min="30" max="90" value="45" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="shortBreakTime">Short Break Time (Period) *</label>
+                            <input type="number" id="shortBreakTime" min="1" max="5" value="2" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="lunchBreakTime">Lunch Break Time (Period) *</label>
+                            <input type="number" id="lunchBreakTime" min="1" max="5" value="4" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Subjects Section -->
+                <fieldset class="form-group">
+                    <legend>Subjects Configuration</legend>
+                    <div id="subjectsContainer">
+                        <div class="subject-entry">
+                            <input type="text" class="subject-name" placeholder="Subject Name" required>
+                            <input type="text" class="subject-code" placeholder="Subject Code" required>
+                            <input type="number" class="subject-hours" placeholder="Hours/Week" min="1" max="6" value="3" required>
+                            <input type="checkbox" class="is-lab" title="Is Lab Subject?">
+                            <button type="button" class="btn btn-sm btn-remove" onclick="removeSubject(this)">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="addSubjectBtn">+ Add Subject</button>
+                </fieldset>
+
+                <!-- Faculty Section -->
+                <fieldset class="form-group">
+                    <legend>Faculty Details</legend>
+                    <div id="facultyContainer">
+                        <div class="faculty-entry">
+                            <input type="text" class="faculty-name" placeholder="Faculty Name" required>
+                            <input type="text" class="faculty-subject" placeholder="Subject Handles" required>
+                            <input type="number" class="faculty-max-periods" placeholder="Max Periods/Day" min="1" max="6" value="4" required>
+                            <button type="button" class="btn btn-sm btn-remove" onclick="removeFaculty(this)">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="addFacultyBtn">+ Add Faculty</button>
+                </fieldset>
+
+                <!-- Classrooms Section -->
+                <fieldset class="form-group">
+                    <legend>Classrooms/Labs</legend>
+                    <div id="classroomsContainer">
+                        <div class="classroom-entry">
+                            <input type="text" class="classroom-name" placeholder="Classroom/Lab Name" required>
+                            <input type="text" class="classroom-type" placeholder="Type (Classroom/Lab)" required>
+                            <button type="button" class="btn btn-sm btn-remove" onclick="removeClassroom(this)">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="addClassroomBtn">+ Add Classroom</button>
+                </fieldset>
+
+                <!-- Generate Buttons -->
+                <div class="form-actions">
+                    <button type="button" id="generateClassTimetableBtn" class="btn btn-primary btn-lg">
+                        Generate Class Timetable
+                    </button>
+                    <button type="button" id="loadSampleDataBtn" class="btn btn-secondary btn-lg">
+                        Load Sample Data
+                    </button>
+                </div>
+
+                <!-- Messages -->
+                <div id="messageContainer" class="message-container"></div>
+            </div>
+        </section>
+
+        <!-- ==================== CLASS TIMETABLE SECTION ==================== -->
+        <section id="class-timetable-section" class="tab-content">
+            <div class="timetable-header">
+                <h2 id="classTableTitle">Weekly Class Timetable</h2>
+                <div class="timetable-controls">
+                    <button id="printClassTableBtn" class="btn btn-secondary">🖨️ Print</button>
+                    <button id="downloadPDFBtn" class="btn btn-secondary">📥 Download PDF</button>
+                    <button id="exportCSVBtn" class="btn btn-secondary">📊 Export CSV</button>
+                    <button id="regenerateClassTableBtn" class="btn btn-warning">🔄 Regenerate</button>
+                </div>
+            </div>
+            <div id="classTableContainer" class="timetable-output">
+                <p class="placeholder">Class timetable will appear here after generation</p>
+            </div>
+
+            <!-- Faculty Assignments -->
+            <div class="faculty-assignments">
+                <h3>Faculty Schedule</h3>
+                <div id="facultyAssignmentsContainer" class="assignments-list">
+                    <p class="placeholder">Faculty schedules will appear here</p>
+                </div>
+            </div>
+
+            <!-- Constraints Status -->
+            <div class="constraints-status">
+                <h3>Constraint Validation</h3>
+                <div id="constraintStatus" class="constraint-grid">
+                    <p class="placeholder">Constraint validation results will appear here</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EXAM TIMETABLE SECTION ==================== -->
+        <section id="exam-timetable-section" class="tab-content">
+            <div class="exam-input-container">
+                <fieldset class="form-group">
+                    <legend>Exam Timetable Configuration</legend>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="examStartDate">Exam Start Date *</label>
+                            <input type="date" id="examStartDate" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="examEndDate">Exam End Date *</label>
+                            <input type="date" id="examEndDate" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="examDuration">Exam Duration (minutes) *</label>
+                            <input type="number" id="examDuration" min="30" max="180" value="120" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="maxExamsPerDay">Max Exams Per Day *</label>
+                            <input type="number" id="maxExamsPerDay" min="1" max="4" value="2" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="gapBetweenExams">Gap Between Exams (minutes) *</label>
+                            <input type="number" id="gapBetweenExams" min="0" max="120" value="30" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="generateExamTableBtn" class="btn btn-primary btn-lg">
+                            Generate Exam Timetable
+                        </button>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="timetable-header" style="margin-top: 30px;">
+                <h2 id="examTableTitle">Exam Timetable</h2>
+                <div class="timetable-controls">
+                    <button id="printExamTableBtn" class="btn btn-secondary">🖨️ Print</button>
+                    <button id="downloadExamPDFBtn" class="btn btn-secondary">📥 Download PDF</button>
+                    <button id="exportExamCSVBtn" class="btn btn-secondary">📊 Export CSV</button>
+                </div>
+            </div>
+            <div id="examTableContainer" class="timetable-output">
+                <p class="placeholder">Exam timetable will appear here after generation</p>
+            </div>
+
+            <!-- Subject Exam Status -->
+            <div class="exam-status">
+                <h3>Subject Exam Schedule</h3>
+                <div id="subjectExamStatusContainer" class="assignments-list">
+                    <p class="placeholder">Subject exam schedules will appear here</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🎓 Data Structures and Applications Mini Project | College Timetable Generator</p>
+            <p class="footer-info">Built with Pure HTML, CSS & JavaScript | Data Structures: Arrays, Objects, Maps, Sets, Queues, Adjacency Lists</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/dataStructures.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/timetable.js"></script>
+    <script src="js/eventHandlers.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

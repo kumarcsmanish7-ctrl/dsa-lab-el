@@ -1,0 +1,107 @@
+{
+  "collegeName": "ABC Engineering College",
+  "departmentName": "Computer Science & Engineering",
+  "semester": "3",
+  "academicYear": "2023-2024",
+  "classSection": "A",
+  "workingDays": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+  "periodsPerDay": 6,
+  "periodDuration": 45,
+  "shortBreakTime": 2,
+  "lunchBreakTime": 4,
+  
+  "subjects": [
+    {
+      "name": "Data Structures",
+      "code": "CS301",
+      "hoursPerWeek": 4,
+      "isLab": false
+    },
+    {
+      "name": "Database Management Systems",
+      "code": "CS302",
+      "hoursPerWeek": 3,
+      "isLab": false
+    },
+    {
+      "name": "Web Development",
+      "code": "CS303",
+      "hoursPerWeek": 3,
+      "isLab": true
+    },
+    {
+      "name": "Operating Systems",
+      "code": "CS304",
+      "hoursPerWeek": 4,
+      "isLab": false
+    },
+    {
+      "name": "Computer Networks",
+      "code": "CS305",
+      "hoursPerWeek": 3,
+      "isLab": false
+    },
+    {
+      "name": "Object-Oriented Programming",
+      "code": "CS306",
+      "hoursPerWeek": 4,
+      "isLab": true
+    }
+  ],
+
+  "faculty": [
+    {
+      "name": "Dr. Rajesh Kumar",
+      "subject": "CS301",
+      "maxPeriodsPerDay": 4
+    },
+    {
+      "name": "Prof. Priya Singh",
+      "subject": "CS302",
+      "maxPeriodsPerDay": 4
+    },
+    {
+      "name": "Dr. Amit Patel",
+      "subject": "CS303",
+      "maxPeriodsPerDay": 3
+    },
+    {
+      "name": "Prof. Neha Sharma",
+      "subject": "CS304",
+      "maxPeriodsPerDay": 4
+    },
+    {
+      "name": "Dr. Vikram Desai",
+      "subject": "CS305",
+      "maxPeriodsPerDay": 4
+    },
+    {
+      "name": "Prof. Deepak Verma",
+      "subject": "CS306",
+      "maxPeriodsPerDay": 3
+    }
+  ],
+
+  "classrooms": [
+    {
+      "name": "Room 301",
+      "type": "Classroom"
+    },
+    {
+      "name": "Room 302",
+      "type": "Classroom"
+    },
+    {
+      "name": "Room 303",
+      "type": "Classroom"
+    },
+    {
+      "name": "Lab A",
+      "type": "Lab"
+    },
+    {
+      "name": "Lab B",
+      "type": "Lab"
+    }
+  ]
+}
